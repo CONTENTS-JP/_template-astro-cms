@@ -1,0 +1,15 @@
+# 依存パッケージ
+node_modules/
+
+# ビルド出力
+dist/
+.astro/
+
+# 環境変数（APIキーを含むため絶対にコミットしない）
+.env
+
+# macOS
+.DS_Store
+
+# エディタ
+.vscode/

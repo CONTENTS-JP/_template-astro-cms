@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+const companyName = "会社名"; // 案件ごとに変更
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="site-footer__copy">
+      &copy; {year} {companyName}. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<style>
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding-block: 32px;
+  margin-top: 80px;
+}
+.site-footer__copy {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+</style>

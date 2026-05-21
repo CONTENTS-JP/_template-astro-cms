@@ -1,0 +1,60 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getNewsList, getNewsDetail } from "@/lib/microcms";
+
+export async function getStaticPaths() {
+  const { contents } = await getNewsList(100);
+  return contents.map((item) => ({
+    params: { id: item.id },
+  }));
+}
+
+const { id } = Astro.params;
+const news = await getNewsDetail(id!);
+---
+
+<BaseLayout title={`${news.title} | 新着情報`}>
+  <article class="news-detail">
+    <div class="container">
+      <header class="news-detail__header">
+        <time datetime={news.publishedAt}>
+          {new Date(news.publishedAt).toLocaleDateString("ja-JP")}
+        </time>
+        <h1>{news.title}</h1>
+      </header>
+      <div class="news-detail__body" set:html={news.body} />
+      <div class="news-detail__back">
+        <a href="/news">&larr; 新着情報一覧に戻る</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+.news-detail {
+  padding-block: 60px;
+}
+.news-detail__header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+.news-detail__header time {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  display: block;
+  margin-bottom: 12px;
+}
+.news-detail__header h1 {
+  font-size: 1.75rem;
+}
+.news-detail__body {
+  line-height: 2;
+}
+.news-detail__body h2 { font-size: 1.3rem; margin-block: 32px 16px; }
+.news-detail__body p  { margin-bottom: 16px; }
+.news-detail__body img { margin-block: 24px; }
+.news-detail__back {
+  margin-top: 60px;
+}
+</style>
